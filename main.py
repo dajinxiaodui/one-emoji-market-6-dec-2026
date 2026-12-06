@@ -27,6 +27,15 @@ def main() -> None:
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(EMOJI, encoding="utf-8")
 
+    # Guard the gate: read the file back and fail loudly unless it is
+    # exactly one character, U+1F634, with no trailing newline or extras.
+    written = OUTPUT_PATH.read_text(encoding="utf-8")
+    if written != EMOJI or len(written) != 1:
+        raise SystemExit(
+            f"entry.txt failed verification: expected exactly U+1F634, "
+            f"got {written!r} ({len(written)} chars)"
+        )
+
 
 if __name__ == "__main__":
     main()
